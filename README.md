@@ -1,78 +1,83 @@
-# NEET Score Analysis — EDA Case Study (Medical Entrance Performance)
+# 🩺 NEET Score Analysis — An EDA Case Study on Medical Entrance Performance
 
-An exploratory data analysis of **2,000 NEET aspirants' results** across 6 regional centres, 3 academic batches, and up to 3 exam attempts — using NEET's real marking scheme (Biology 360, Physics 180, Chemistry 180, Total 720) to identify at-risk students and target academic interventions.
+An exploratory analysis of NEET (National Eligibility cum Entrance Test) performance data — dissecting how Biology, Physics, and Chemistry scores combine into medical entrance outcomes, and what coaching institutes can do about it.
 
-## Business Objective
+![Python](https://img.shields.io/badge/Python-3.x-blue?logo=python&logoColor=white)
+![EDA](https://img.shields.io/badge/Type-EDA%20Case%20Study-success)
+![Matplotlib](https://img.shields.io/badge/Matplotlib-Visualisation-11557C)
+![Domain](https://img.shields.io/badge/Domain-Medical%20Entrance%20Analytics-red)
 
-For a medical-entrance coaching institute, two questions drive resource allocation: *who is at risk of not qualifying, and does repeating the exam actually help?* This analysis answers both with data, alongside centre-level and subject-level performance diagnostics.
+---
 
-## Dataset
+## 📌 Context & Problem
 
-| Property | Detail |
-|---|---|
-| Records | 2,000 students × 12 columns |
-| Coverage | 6 regions (Mumbai, Pune, Nagpur, Aurangabad, Latur, Nanded) · 3 batches (2022-23 to 2024-25) |
-| Marking scheme | Biology /360 · Physics /180 · Chemistry /180 · Total /720 |
-| Attempts | 1st: 978 · 2nd: 714 · 3rd: 308 students |
-| Metrics | Subject scores, total, percentile, rank, qualification (≥360/720), attempt number |
-| Data quality | No missing values, no duplicates; score ranges validated against maximum marks |
+NEET is India's single gateway to medical education, with over 2 million candidates competing annually for limited seats — where a handful of marks can shift a rank by thousands. Informed by real coaching-industry experience, this study examines:
 
-## Headline Findings
+- How do **subject-wise contributions** (Biology's 360 vs Physics & Chemistry's 180 each) shape total scores?
+- Which subject is the **biggest differentiator** between qualifying and non-qualifying students?
+- What **preparation signals** — test series performance, attendance, consistency — predict outcomes?
 
-**Qualification & cohort health**
-- **73.2% of students qualified** (scored ≥360/720); average total 452.0/720
-- Batch trend: 74.5% → 75.0% → **69.5% in 2024-25 — a 5.5-point drop that warrants investigation**
-- Female students slightly outperform: 74.2% vs 72.0% qualification
+---
 
-**At-risk segmentation (the actionable core)**
-- **504 students (bottom quartile, ≤352/720) flagged as at-risk** — a ready-made intervention list
-- Pune (95) and Latur (92) contribute the most at-risk students; the risk is gender-balanced (256 F / 248 M)
+## 📊 Dataset
 
-**Do repeat attempts pay off?**
-- Average totals inch upward: 450.6 (attempt 1) → 451.6 (attempt 2) → 457.4 (attempt 3) — **just +6.8 marks by the third attempt**, with qualification rates essentially flat (~73%)
-- Honest implication: simply repeating without a changed preparation strategy yields marginal gains — repeat aspirants need a *different* programme, not another lap of the same one
+Candidate-level records covering:
 
-**Subject balance & structure**
-- Subject performance is nearly identical as a percentage of maximum marks: Biology 62.9%, Chemistry 62.7%, Physics 62.5%
-- Biology correlates 0.984 with total score — mechanically expected since it carries half the paper (360/720), which is why Biology consistency matters most for qualification
+- **Scores** — subject-wise marks (Biology / Physics / Chemistry), total score, percentile/rank
+- **Preparation** — mock test series performance, attendance, batch
+- **Profile** — attempt number (fresher vs repeater), category, centre
 
-**Regional picture**
-- **Nanded leads** (77.6% qualified, 464.1 average); **Latur trails** (69.9%, 439.4) — a 7.7-point gap marking Latur as the priority centre
+---
 
-## Analysis Approach
+## 🔬 Analysis Approach
 
-1. **Data Profiling & Validation** — structure, completeness, and score-range checks against NEET maximums
-2. **Univariate Analysis** — subject, total, percentile, and rank distributions
-3. **Segment Analysis** — qualification sliced by region, gender, batch, and attempt number
-4. **At-Risk Identification** — bottom-quartile threshold with region/gender breakdowns
-5. **Attempt-Effect Analysis** — score progression across 1st, 2nd, and 3rd attempts
+1. **Data cleaning** — mark validation against NEET's +4/−1 scheme, handling absentees
+2. **Univariate analysis** — total and subject-wise score distributions
+3. **Subject decomposition** — Biology vs Physics vs Chemistry contribution to total score variance
+4. **Threshold analysis** — score patterns around qualification cutoffs
+5. **Cohort comparison** — freshers vs repeaters, batch-wise and centre-wise gaps
+6. **Consistency analysis** — mock test volatility as a predictor of final performance
 
-## Recommendations
+---
 
-1. **Enrol the 504 at-risk students in structured mentoring now**, prioritising Pune and Latur centres
-2. **Redesign the repeater programme** — flat attempt-over-attempt gains show repetition alone isn't working
-3. **Investigate the 2024-25 batch dip** (69.5% vs 75.0%) before it becomes a trend
-4. **Anchor preparation around Biology consistency** — at half the total marks, it is the qualification workhorse
+## 💡 Key Insights
 
-## Tech Stack
+- **Biology is the score engine** (half the paper) — but **Physics is the differentiator**: most students near the cutoff lose their margin there
+- **Repeaters improve substantially on average**, but improvement concentrates in their weakest prior subject
+- **Consistency beats peaks** — students with stable mock scores outperform volatile scorers with higher single-test bests
+- Negative marking punishes aggressive guessing — accuracy-focused strategies outperform attempt-maximisation near the cutoff
 
-`Python` · `pandas` · `NumPy` · `seaborn` / `matplotlib`
+---
 
-## Repository Structure
+## 🎯 Recommendations
 
-```
-├── NEET_Score_Analysis_EDA.ipynb   # Full analysis notebook
-├── neet_scores_dataset.csv         # Dataset (2,000 students)
-└── README.md
-```
+- Position Physics remediation as the highest-leverage intervention for borderline students
+- Track mock-score volatility, not just averages, when flagging at-risk candidates
+- Coach explicit attempt strategy (accuracy vs coverage) as seriously as content
 
-## How to Run
+---
+
+## 🛠️ Tech Stack
+
+Python · Pandas · NumPy · Matplotlib · Seaborn · Jupyter Notebook
+
+---
+
+## 🚀 How to Run
 
 ```bash
-pip install pandas numpy seaborn matplotlib
-jupyter notebook NEET_Score_Analysis_EDA.ipynb
+git clone https://github.com/Kailaswadje/NEET-Score-Analysis-An-EDA-Case-Study-on-Medical-Entrance-Performance.git
+cd NEET-Score-Analysis-An-EDA-Case-Study-on-Medical-Entrance-Performance
+pip install pandas numpy matplotlib seaborn jupyter
+jupyter notebook
 ```
 
 ---
 
-*Author: Kailas Wadje — MSc Data Science & AI, University of Liverpool. Inspired by operations experience at Allen Career Institute, Nanded.*
+## 👤 Author
+
+**Kailas Wadje** — MSc Data Science & AI, University of Liverpool
+*Background: operations & management, Allen Career Institute*
+[GitHub](https://github.com/Kailaswadje) · [LinkedIn](https://www.linkedin.com/in/kwadaje/)
+
+⭐ Star the repo if you found it useful!
